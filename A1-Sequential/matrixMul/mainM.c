@@ -1,6 +1,8 @@
 #include "matrixMul.h"
+#include <time.h>
 
 int main() {
+    struct timespec start, end;
     // Dynamically allocate memory for the matrices
     int** A = (int**)malloc(N * sizeof(int*));
     int** B = (int**)malloc(N * sizeof(int*));
@@ -34,9 +36,12 @@ int main() {
 
     printf("Matrices initialized successfully.\n");
 
+    clock_gettime(CLOCK_MONOTONIC, &start);
     matrixMultiply(A, B, C, N);
+    clock_gettime(CLOCK_MONOTONIC, &end);
+    double time_taken = (end.tv_sec - start.tv_sec) + (end.tv_nsec - start.tv_nsec) / 1e9;
 
-    printf("Matrix multiplication complete!\n");
+    printf("Matrix multiplication complete! Time taken: %f seconds\n", time_taken);
 
     // Optionally display the resulting matrix C
     printf("Resulting Matrix C:\n");

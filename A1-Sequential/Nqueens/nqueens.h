@@ -1,3 +1,5 @@
+#define _POSIX_C_SOURCE 199309L
+
 #include <stdio.h>
 #include <stdlib.h>
 #include <stdbool.h>
@@ -19,6 +21,6 @@ bool solveNQueensUtil(int board[], int col, int n) {
             if (solveNQueensUtil(board, col + 1, n)) return true;
         }
     }
-    
+
     return false;
 }

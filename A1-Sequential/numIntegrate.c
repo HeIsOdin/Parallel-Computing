@@ -1,4 +1,7 @@
+#define _POSIX_C_SOURCE 199309L
+
 #include <stdio.h>
+#include <time.h>
 
 #define N 100000 // intervals
 
@@ -19,7 +22,11 @@ double trapezoidalRule() {
 }
 
 int main() {
+    struct timespec start, end;
+    clock_gettime(CLOCK_MONOTONIC, &start);
     double pi = trapezoidalRule();
-    printf("Estimated value of π: %f\n", pi);
+    clock_gettime(CLOCK_MONOTONIC, &end);
+    double time_taken = (end.tv_sec - start.tv_sec) + (end.tv_nsec - start.tv_nsec) / 1e9;
+    printf("Estimated value of π: %f\n, Time taken: %f seconds\n", pi, time_taken); // Expected output: Estimated value of π: 3.141593
     return 0;
 }
