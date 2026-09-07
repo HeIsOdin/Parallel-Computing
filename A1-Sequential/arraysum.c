@@ -20,7 +20,7 @@ int main() {
     int totalSum = sumArray(arr, SIZE);
     clock_gettime(CLOCK_MONOTONIC, &end);
     double time_taken = (end.tv_sec - start.tv_sec) + (end.tv_nsec - start.tv_nsec) / 1e9;
-    printf("Total Sum: %d\n, Time taken: %f seconds\n", totalSum, time_taken); // Expected output: Total Sum: 50005000
+    printf("Total Sum: %d, Time taken: %f seconds\n", totalSum, time_taken); // Expected output: Total Sum: 50005000
 
     return 0;
 }

@@ -27,6 +27,6 @@ int main() {
     double pi = trapezoidalRule();
     clock_gettime(CLOCK_MONOTONIC, &end);
     double time_taken = (end.tv_sec - start.tv_sec) + (end.tv_nsec - start.tv_nsec) / 1e9;
-    printf("Estimated value of π: %f\n, Time taken: %f seconds\n", pi, time_taken); // Expected output: Estimated value of π: 3.141593
+    printf("Estimated value of π: %f, Time taken: %f seconds\n", pi, time_taken); // Expected output: Estimated value of π: 3.141593
     return 0;
 }

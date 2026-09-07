@@ -44,8 +44,8 @@ int main() {
     printf("Matrix multiplication complete! Time taken: %f seconds\n", time_taken);
 
     // Optionally display the resulting matrix C
-    printf("Resulting Matrix C:\n");
-    displayMatrix(C, N);
+    //printf("Resulting Matrix C:\n");
+    //displayMatrix(C, N);
     /* Expected result using deterministic values above*/
     // 30  24  18
     // 84  69  54
