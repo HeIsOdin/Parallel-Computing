@@ -16,11 +16,13 @@ int main() {
     pid_t pid;
 
     printf("Millennium Falcon: Initial shield power level: %d%%\n\n", shield_power);
+    fflush(stdout);
 
     for (int i = 0; i < 4; i++) {
         pid = fork();
         if (pid < 0) {
             perror("Fork failed");
+            fflush(stdout);
             _exit(1);
         } else if (pid == 0) {
             switch (i) {
@@ -49,7 +51,7 @@ int main() {
         }
     }
     while (wait(NULL) > 0);
-    printf("\nFinal shield power level on the Millennium Falcon: %d%%\n", shield_power);
+    printf("\nMillennium Falcon: Final shield power level: %d%%\n", shield_power);
     printf("\nMay the forks be with you!\n");
     return 0;
 }
