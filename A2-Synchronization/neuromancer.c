@@ -1,10 +1,10 @@
-// A NEUROMANCER CYBER HEIST - help needed with synchronization
-// Task: Make this a fair game where the players take turns
+// A NEUROMANCER CYBER HEIST
 
 #include <stdio.h>
 #include <stdlib.h>
 #include <pthread.h>
 #include <unistd.h>
+#include <time.h>
 
 #define NUM_PLAYERS 3
 #define GAME_DURATION 10 
@@ -37,6 +37,8 @@ void* hack(void* arg) {
         } else printf("Player %d failed to hack!\n", id + 1);
 
         currentPlayer = (currentPlayer + 1) % NUM_PLAYERS;
+        pthread_cond_broadcast(&turnCond);
+        pthread_mutex_unlock(&lock);
     }
     
     return NULL;
@@ -55,7 +57,10 @@ int main() {
     }
 
     sleep(GAME_DURATION);
-    gameActive = 0; // End the game
+    pthread_mutex_lock(&lock);
+    gameActive = 0;
+    pthread_cond_broadcast(&turnCond);
+    pthread_mutex_unlock(&lock);
 
     for (int i = 0; i < NUM_PLAYERS; ++i) pthread_join(players[i], NULL);
 
