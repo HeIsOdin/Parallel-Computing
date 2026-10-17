@@ -61,6 +61,9 @@ compile_commands.json
 # vcpkg
 vcpkg_installed/
 
+# Visual Studio Code
+.vscode/
+
 # debug information files
 *.dwo
 
