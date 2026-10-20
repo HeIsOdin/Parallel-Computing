@@ -11,7 +11,7 @@ int main(int argc, char* argv[]) {
             num_threads = DEFAULT_NUM_THREADS;
         }
     } else num_threads = DEFAULT_NUM_THREADS;
-    printf("Using %d threads for parallel merge sort.\n", num_threads);
+    printf("Using %d threads for merge sort.\n", num_threads);
     
     int** arr = (int**)malloc(NUM_APPROACHES * sizeof(int*));
 
@@ -22,17 +22,18 @@ int main(int argc, char* argv[]) {
         for (int j = 0; j < NUM_APPROACHES; j++) arr[j][i] = random_value;
     }
     for (int i = 0; i < NUM_APPROACHES; i++) {
+        if (i == 0 && num_threads > 0) continue; // Skip sequential if threads are specified
         Approach approach = (Approach)i;
-        thread_data_t data = {arr[approach], 0, SIZE - 1, 0, num_threads};
+        thread_data_t data = {arr[approach], 0, (SIZE - 1) / 2, SIZE - 1, 0, num_threads};
         void* (*sort_func)(void*) = MERGE_SORT_FUNCS[approach];
 
-        printf("Original Array: \n");
-        printArray(arr[approach], SIZE);
+        // printf("Original Array: \n");
+        // printArray(arr[approach], SIZE);
         clock_gettime(CLOCK_MONOTONIC, &start);
         sort_func(&data);
         clock_gettime(CLOCK_MONOTONIC, &end);
-        printf("Sorted Array: \n");
-        printArray(arr[approach], SIZE);
+        // printf("Sorted Array: \n");
+        // printArray(arr[approach], SIZE);
         printf("Time taken for %s: %f ms\n", APPROACH_NAMES[approach], time_diff_ms(start, end));
         if (num_threads == 0) break; // If no threads are specified, only run the sequential
     }

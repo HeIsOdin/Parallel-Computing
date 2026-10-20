@@ -6,21 +6,26 @@
 #include <time.h>
 #include <pthread.h>
 
-#define SIZE 10
+#define SIZE 100000
 #define MAX_VAL 100000  // max random number
-#define N 4  // max number of threads
-#define DEFAULT_NUM_THREADS 8
-#define MAX_DEPTH 6 // maximum depth for recursive parallel merge sort (max 16 threads)
+#define N 12  // max number of threads
+#define DEFAULT_NUM_THREADS 0
 #define NUM_APPROACHES 4
 #define MAX_TASKS 10
 
 typedef struct {
     int* arr;
     int left;
+    int middle;
     int right;
     int level;
     int num_threads;
 } thread_data_t;
+
+typedef struct {
+    int left;
+    int right;
+} segment_t;
 
 typedef struct {
     void* (*function)(void*);
@@ -29,13 +34,21 @@ typedef struct {
 
 typedef struct {
     pthread_t* threads;
+
     thread_pool_task_t tasks[MAX_TASKS];
+
     int head;
     int tail;
     int workers;
     int num_tasks;
+    int unfinished_tasks;
+
     pthread_mutex_t mutex;
-    pthread_cond_t cond_var;
+
+    pthread_cond_t not_empty;
+    pthread_cond_t not_full;
+    pthread_cond_t all_done;
+
     int shutdown;
 } thread_pool_t;
 
@@ -48,6 +61,7 @@ void* segment_based_merge_sort_p(void* data_struct);
 void* recursive_merge_sort_p(void* data_struct);
 void* thread_pool_merge_sort(void* data_struct);
 void* thread_pool_worker(void* arg);
+void thread_pool_wait(thread_pool_t* pool);
 void* thread_pool_taskgiver(thread_pool_t* pool, void* (*function)(void*), void* arg);
 
 void* (*MERGE_SORT_FUNCS[])(void*) = {merge_sort_seq, segment_based_merge_sort_p, recursive_merge_sort_p, thread_pool_merge_sort};
