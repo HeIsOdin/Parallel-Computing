@@ -100,7 +100,7 @@ int main(int argc, char *argv[]) {
     dim3 grid_size(1, 1);
     struct timespec start, end;
     double elapsed_time = 0.0;
-    char *output_path = "output_sobel_cuda.bmp";
+    const char *output_path = "output_sobel_cuda.bmp";
 
     if (check_cuda(cudaGetDeviceCount(&device_count), "cudaGetDeviceCount") != 0 ||
         device_count == 0) {
