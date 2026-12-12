@@ -75,4 +75,5 @@ Testing/
 *.zip
 *.pdf
 *.bmp
-*jpg
+*.jpg
+!A5-OpenCL-CUDA/images/*.jpg
